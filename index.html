@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="x-page-version" content="indeed-one-page">
+    <title>Indeed Job Search Skill by Nuonan Zhang</title>
+    <style>
+      :root {
+        --ink: #101828;
+        --muted: #5b667a;
+        --line: rgba(16, 24, 40, 0.12);
+        --blue: #2557d6;
+        --purple: #7c3aed;
+        --green: #13a36f;
+        --orange: #ff7a1a;
+        --soft: #f6f9fc;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 8% 10%, rgba(37, 87, 214, 0.2), transparent 26%),
+          radial-gradient(circle at 92% 8%, rgba(124, 58, 237, 0.16), transparent 28%),
+          linear-gradient(135deg, #f8fbff 0%, #ffffff 48%, #f7f2ff 100%);
+        line-height: 1.45;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(1240px, calc(100% - 36px));
+        margin: 0 auto;
+        padding: 12px 0;
+      }
+
+      .shell {
+        min-height: calc(100vh - 24px);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero,
+      .panel {
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.84);
+        box-shadow: 0 24px 80px rgba(16, 24, 40, 0.12);
+        backdrop-filter: blur(14px);
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: clamp(20px, 3vw, 32px);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -80px;
+        bottom: -90px;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(37, 87, 214, 0.16), rgba(124, 58, 237, 0.2));
+      }
+
+      .topline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        color: var(--blue);
+        font-weight: 800;
+        font-size: 0.86rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: #e9efff;
+        color: var(--blue);
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      h1 {
+        max-width: 900px;
+        margin: 0;
+        font-size: clamp(2.35rem, 5vw, 4.8rem);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .accent {
+        color: var(--purple);
+      }
+
+      .lede {
+        max-width: 760px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.65vw, 1.16rem);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 15px;
+        border: 1px solid var(--blue);
+        border-radius: 10px;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 10px 28px rgba(37, 87, 214, 0.22);
+      }
+
+      .button.secondary {
+        background: #fff;
+        color: var(--blue);
+        box-shadow: none;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .stat {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.76);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.4rem;
+        line-height: 1;
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 10px;
+      }
+
+      .panel {
+        padding: 16px 18px;
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-size: 1.08rem;
+      }
+
+      .list,
+      .flow {
+        display: grid;
+        gap: 8px;
+      }
+
+      .item,
+      .flow-item {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+
+      .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow-item {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        background: #fff;
+      }
+
+      .icon {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        background: #e9efff;
+        color: var(--blue);
+        font-weight: 900;
+      }
+
+      .icon.purple {
+        background: #f1eaff;
+        color: var(--purple);
+      }
+
+      .icon.green {
+        background: #e8f8f1;
+        color: var(--green);
+      }
+
+      h3 {
+        margin: 0 0 2px;
+        font-size: 0.92rem;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .install {
+        grid-column: 1 / -1;
+        border: 0;
+        background: #101828;
+        color: #f8fafc;
+      }
+
+      .install h2,
+      .install p {
+        color: #f8fafc;
+      }
+
+      .install-grid {
+        display: grid;
+        grid-template-columns: minmax(220px, 0.35fr) minmax(0, 0.65fr);
+        gap: 16px;
+        align-items: center;
+      }
+
+      .tags {
+        margin-top: 8px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        margin: 4px 5px 0 0;
+        padding: 0 9px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .tag.blue {
+        background: #e9efff;
+        color: var(--blue);
+      }
+
+      .tag.green {
+        background: #e8f8f1;
+        color: #087b50;
+      }
+
+      pre {
+        margin: 0;
+        overflow-x: auto;
+        padding: 12px;
+        border-radius: 12px;
+        background: #020617;
+        color: #dbeafe;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.78rem;
+      }
+
+      .credit {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      @media (max-width: 1120px) {
+        .content,
+        .install-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          width: min(100% - 24px, 1240px);
+        }
+
+        .stats,
+        .flow {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: clamp(2.2rem, 14vw, 4rem);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="shell">
+        <section class="hero">
+          <div>
+            <div class="topline">
+              Codex Skill
+              <span class="pill">Built by Nuonan Zhang</span>
+            </div>
+            <h1>Indeed job search, <span class="accent">ranked by resume fit.</span></h1>
+            <p class="lede">A workflow skill that searches Indeed, reads JDs, filters eligibility risks, scores fit, and prepares Quick Apply queues without automatically submitting applications.</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/Juana-Zhang/indeed-job-search-skill/blob/main/SKILL.md">View SKILL.md</a>
+              <a class="button secondary" href="https://github.com/Juana-Zhang/indeed-job-search-skill">GitHub Repo</a>
+            </div>
+          </div>
+
+          <div class="stats" aria-label="Project highlights">
+            <div class="stat"><strong>24h</strong><span>recent-first search</span></div>
+            <div class="stat"><strong>10+5</strong><span>detailed and backup roles</span></div>
+            <div class="stat"><strong>QA</strong><span>Quick Apply review queue</span></div>
+          </div>
+        </section>
+
+        <section class="content">
+          <div class="panel">
+            <h2>The Pain Point</h2>
+            <div class="list">
+              <div class="item"><div class="icon">1</div><div><h3>Generic Search Terms</h3><p>Indeed keywords are often broad, while stronger signals live inside the resume and JD.</p></div></div>
+              <div class="item"><div class="icon purple">2</div><div><h3>Eligibility Is Buried</h3><p>Sponsorship, clearance, citizenship, and work authorization can hide in the JD or page badges.</p></div></div>
+              <div class="item"><div class="icon green">3</div><div><h3>Quick Apply Still Needs Review</h3><p>Screening questions and final submit require careful human confirmation.</p></div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Workflow Logic</h2>
+            <div class="flow">
+              <div class="flow-item"><div class="icon">A</div><div><h3>Read Resume</h3><p>Extract skills, level, domain, and constraints.</p></div></div>
+              <div class="flow-item"><div class="icon purple">B</div><div><h3>Read JD</h3><p>Score evidence, gaps, eligibility, and level risk.</p></div></div>
+              <div class="flow-item"><div class="icon green">C</div><div><h3>Rank Jobs</h3><p>Prioritize high-fit, recent postings.</p></div></div>
+              <div class="flow-item"><div class="icon">D</div><div><h3>Queue Apply</h3><p>Prepare Quick Apply items for user review.</p></div></div>
+            </div>
+            <div class="tags">
+              <span class="tag blue">JD match</span>
+              <span class="tag blue">Quick Apply</span>
+              <span class="tag">company site</span>
+              <span class="tag green">eligibility review</span>
+            </div>
+          </div>
+
+          <div class="panel install">
+            <div class="install-grid">
+              <div>
+                <h2>Install</h2>
+                <p>Add the skill to Codex, then start a new conversation.</p>
+                <div class="tags">
+                  <span class="tag blue">review before submit</span>
+                  <span class="tag green">no auto-apply</span>
+                </div>
+              </div>
+              <pre><code>mkdir -p ~/.codex/skills/indeed-job-search
+curl -L https://raw.githubusercontent.com/Juana-Zhang/indeed-job-search-skill/main/SKILL.md \
+  -o ~/.codex/skills/indeed-job-search/SKILL.md</code></pre>
+            </div>
+          </div>
+
+          <div class="credit">
+            <span><strong>Safety:</strong> prepares applications, does not submit them.</span>
+            <span>Nuonan Zhang · 2026</span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
