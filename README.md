@@ -36,6 +36,20 @@ The skill can prepare applications, but it should not blindly submit them.
 - It must stop before the final Submit/Apply button unless the user explicitly approves that specific application.
 - It should not guess legal, work-authorization, sponsorship, salary, demographic, or EEO answers.
 
+## Responsible Use
+
+This skill is intended for personal job-search workflow assistance. It is not an auto-apply bot, scraper-as-a-service, or tool for bypassing access controls.
+
+Users are responsible for:
+
+- Complying with Indeed's terms and applicable site policies.
+- Respecting rate limits, captchas, login walls, and anti-abuse protections.
+- Reviewing all job details, eligibility notes, and application answers before applying.
+- Avoiding spam, mass automation, or misleading application behavior.
+- Protecting their own resume, account, and personal information.
+
+If Indeed blocks access, shows a captcha, or asks for manual verification, stop and continue with user-provided job URLs or manual review.
+
 ## Install
 
 ```bash
@@ -75,3 +89,7 @@ The skill generates a Markdown report with:
 ## Notes
 
 This project is a workflow skill, not an Indeed client. Indeed behavior can change, and some pages may block automated access. Review important outputs before applying or submitting any application.
+
+## License
+
+MIT

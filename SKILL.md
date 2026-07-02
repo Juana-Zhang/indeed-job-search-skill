@@ -263,6 +263,8 @@ List reviewed roles excluded from the top 10 and backups, with concise reasons:
 
 - Do not search for LinkedIn contacts or referral people for Indeed roles.
 - Do not invent job details, eligibility status, compensation, or application links.
+- Respect Indeed's terms, rate limits, captchas, login walls, and anti-abuse protections.
+- Do not bypass access controls or attempt to evade blocking.
 - If Indeed blocks live access, ask for job URLs or search-result URLs and continue from those.
 - If there are fewer than 10 good matches, report fewer detailed matches rather than padding with clearly bad roles.
 - Do not automatically submit Indeed applications.
