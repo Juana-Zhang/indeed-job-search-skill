@@ -26,6 +26,18 @@ This skill standardizes the process so Codex can search, score, filter, and prep
 - Produces 10 detailed matches and 5 backup roles.
 - Builds a Quick Apply Queue with review notes and suggested answers when safe.
 
+## Access Model
+
+This skill does not depend on an official Indeed MCP server. It can use an Indeed-specific tool if one is available, but it is designed to fall back to browser access, web search, or user-provided URLs.
+
+Indeed may block automated requests, change page structure, or require manual verification. When that happens, use **Manual URL Mode**:
+
+- Provide an Indeed search-results URL, or
+- Provide a list of Indeed job URLs, or
+- Provide copied JD text for roles you want scored.
+
+The skill can still extract requirements, score JD-to-resume fit, review eligibility risks, and prepare a Quick Apply Queue from those inputs.
+
 ## Quick Apply Safety
 
 The skill can prepare applications, but it should not blindly submit them.
@@ -38,7 +50,7 @@ The skill can prepare applications, but it should not blindly submit them.
 
 ## Responsible Use
 
-This skill is intended for personal job-search workflow assistance. It is not an auto-apply bot, scraper-as-a-service, or tool for bypassing access controls.
+This skill is intended for personal job-search workflow assistance. It is not affiliated with Indeed, and it is not an auto-apply bot, scraper-as-a-service, or tool for bypassing access controls.
 
 Users are responsible for:
 
@@ -88,7 +100,7 @@ The skill generates a Markdown report with:
 
 ## Notes
 
-This project is a workflow skill, not an Indeed client. Indeed behavior can change, and some pages may block automated access. Review important outputs before applying or submitting any application.
+This project is a workflow skill, not an Indeed client or official Indeed integration. Indeed behavior can change, and some pages may block automated access. Review important outputs before applying or submitting any application.
 
 ## License
 

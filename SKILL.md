@@ -40,6 +40,20 @@ Use available tools in this order:
 3. Web search queries scoped to Indeed if browsing is available
 4. User-provided Indeed search-result URLs or job URLs when live access is blocked
 
+This skill does not depend on an official Indeed MCP server. If no Indeed-specific tool is available, continue with browser/search access or Manual URL Mode.
+
+### Manual URL Mode
+
+Use Manual URL Mode when Indeed blocks automated access, returns an error, requires login, shows a captcha, or the user already has candidate postings.
+
+Accepted inputs:
+
+- One Indeed search-results URL
+- A list of Indeed job URLs
+- Copied JD text with company/title/source URL when available
+
+In Manual URL Mode, do not try to bypass blocking. Analyze the provided URLs/text, fetch only what is accessible, and continue with scoring, eligibility review, and Quick Apply Queue preparation.
+
 Search multiple query variants:
 
 - Core role + strongest resume skills
@@ -262,6 +276,7 @@ List reviewed roles excluded from the top 10 and backups, with concise reasons:
 ## Guardrails
 
 - Do not search for LinkedIn contacts or referral people for Indeed roles.
+- This skill is not affiliated with Indeed and is not an official Indeed integration.
 - Do not invent job details, eligibility status, compensation, or application links.
 - Respect Indeed's terms, rate limits, captchas, login walls, and anti-abuse protections.
 - Do not bypass access controls or attempt to evade blocking.
